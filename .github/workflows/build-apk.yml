@@ -17,12 +17,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Extract Android project
-        run: unzip -o project.zip -d .
       - name: Build debug APK
-        run: gradle -p AS-AI-Assistant assembleDebug
+        run: gradle assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: AS-AI-Assistant-debug-APK
-          path: AS-AI-Assistant/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
